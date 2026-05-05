@@ -1,0 +1,74 @@
+<ion-header>
+  <ion-toolbar class="toolbar">
+    <ion-title>Ofertas Gaming</ion-title>
+
+ <div class="steam-search">
+  <ion-icon name="search" class="search-icon"></ion-icon>
+
+  <input
+    type="text"
+    placeholder="Search games..."
+    (input)="filterDeals($event)"
+  />
+</div>
+
+    <ion-buttons slot="end">
+      <ion-button routerLink="/favorites">
+        <ion-icon name="heart"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="content">
+
+  <div class="grid">
+    <div class="card" *ngFor="let deal of filteredDeals">
+
+      <div class="img-container">
+        <img 
+          [src]="deal.thumb" 
+          alt="{{ deal.title }}" 
+          title="{{ deal.title }}" 
+        />
+
+        <!-- 🔻 Descuento -->
+        <div class="discount">
+          -{{ deal.savings | number:'1.0-0' }}%
+        </div>
+
+       
+  
+<ion-button
+  class="fav-btn"
+  fill="clear"
+  (click)="toggleFavorite(deal, $event)"
+  type="button"
+>
+
+  <ion-icon
+    [name]="isFavorite(deal.dealID) ? 'heart' : 'heart-outline'"
+    [color]="isFavorite(deal.dealID) ? 'danger' : 'light'">
+  </ion-icon>
+
+</ion-button>
+      </div>
+
+      <div class="info">
+        <h3>{{ deal.title }}</h3>
+
+        <div class="prices">
+          <span class="old-price">\${{ deal.normalPrice }}</span>
+          <span class="price">\${{ deal.salePrice }}</span>
+        </div>
+
+        <button (click)="openDeal(deal.dealID)">
+          Ver oferta
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</ion-content>

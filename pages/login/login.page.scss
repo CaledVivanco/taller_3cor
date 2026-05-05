@@ -1,0 +1,60 @@
+/* 🌑 fondo */
+.login-bg {
+  --background: #0e141b;
+}
+
+/* 🎯 CONTENEDOR CENTRADO PRO */
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  gap: 12px; /* 🔥 mejor separación */
+}
+
+/* 🧾 TITULO */
+h1 {
+  color: #ffffff;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+/* 📦 INPUTS */
+ion-input {
+  width: 100%;
+  max-width: 320px;
+  margin: 6px 0;
+  --background: #1b2838;
+  --color: #c7d5e0;
+  border-radius: 6px;
+  padding: 8px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+
+ion-button {
+  width: 100%;
+  max-width: 320px;
+  margin-top: 10px;
+  --background: linear-gradient(90deg, #2a475e, #1b2838);
+  --color: #ffffff;
+  font-weight: 500;
+}
+
+
+p {
+  color: #ffffff;
+  margin-top: 10px;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: 0.2s;
+}
+
+
+p:hover {
+  color: #66c0f4;
+  text-shadow: 0 0 6px rgba(102,192,244,0.4);
+}

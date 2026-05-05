@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>❤️ Mis Favoritos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="dark">
+
+  <ion-list *ngIf="favorites.length > 0">
+
+    <ion-item *ngFor="let game of favorites" class="fav-item">
+
+      <ion-thumbnail slot="start">
+        <img [src]="game.thumb" alt="{{ game.title }}">
+      </ion-thumbnail>
+
+  
+      <ion-label>
+        <h2>{{ game.title }}</h2>
+        <p class="price">$ {{ game.salePrice }}</p>
+      </ion-label>
+
+    
+      <ion-button
+        fill="clear"
+        color="danger"
+        slot="end"
+        (click)="removeFavorite(game.dealID)">
+
+        <ion-icon name="trash-outline"></ion-icon>
+
+      </ion-button>
+
+    </ion-item>
+
+  </ion-list>
+
+  <div *ngIf="favorites.length === 0" class="empty">
+    <ion-icon name="heart-dislike-outline" class="empty-icon"></ion-icon>
+    <p>No tienes favoritos aún </p>
+  </div>
+
+</ion-content>
